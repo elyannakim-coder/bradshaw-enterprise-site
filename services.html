@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Services | Bradshaw Enterprises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #E5B94B;
+    --gold-light: #F5DFA0;
+    --gold-dark: #9A7010;
+    --black: #0A0A0A;
+    --gray: #181818;
+    --gray-mid: #2A2A2A;
+    --ash: #666;
+    --ivory: #F7F6F1;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--ivory);
+    overflow-x: hidden;
+  }
+
+  /* — ANIMATIONS — */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes lineGrow {
+    from { width: 0; }
+    to   { width: 60px; }
+  }
+
+  .fade-up { animation: fadeUp 0.8s cubic-bezier(.22,1,.36,1) both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.22s; }
+  .delay-3 { animation-delay: 0.36s; }
+  .delay-4 { animation-delay: 0.5s; }
+  .delay-5 { animation-delay: 0.64s; }
+
+  /* — NAV — */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 68px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(229,185,75,0.12);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.22em;
+    color: var(--ivory);
+    text-decoration: none;
+  }
+  .nav-logo em { color: var(--gold); font-style: normal; }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ash); text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.25s;
+  }
+  .nav-links a:hover { color: var(--ivory); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--gold); }
+  .nav-links a.active::after { width: 100%; }
+
+  .nav-cta {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 9px 22px;
+    background: var(--gold); color: var(--black);
+    border: none; border-radius: 2px; cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* — BUTTONS — */
+  .btn-gold {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 14px 32px; border-radius: 2px;
+    background: var(--gold); color: var(--black);
+    border: none; cursor: pointer; text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 13px 32px; border-radius: 2px;
+    background: transparent; color: var(--ivory);
+    border: 0.5px solid rgba(247,246,241,0.3); cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--ivory); transform: translateY(-2px); }
+
+  .btn-gold-outline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 13px 32px; border-radius: 2px;
+    background: transparent; color: var(--gold);
+    border: 1px solid var(--gold); cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.2s;
+  }
+  .btn-gold-outline:hover { background: var(--gold); color: var(--black); transform: translateY(-2px); }
+
+  /* — SECTIONS — */
+  section { padding: 7rem 3rem; }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-eyebrow::before {
+    content: ''; display: block; width: 28px; height: 1px; background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 5vw, 68px);
+    letter-spacing: 0.06em; line-height: 1;
+    color: var(--ivory); margin-bottom: 1.5rem;
+  }
+
+  /* — HERO — */
+  .hero {
+    min-height: 85vh;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: var(--black);
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(229,185,75,0.06) 0%, transparent 70%);
+  }
+
+  .hero-monogram {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -55%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(200px, 22vw, 360px);
+    letter-spacing: -0.02em;
+    color: rgba(229,185,75,0.03);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    max-width: 800px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    display: block; width: 32px; height: 1px; background: var(--gold);
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 110px);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: var(--ivory);
+    margin-bottom: 24px;
+  }
+  .hero-headline span { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 16px; font-weight: 300; line-height: 1.75;
+    color: var(--ash); max-width: 540px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  /* — WHO WE SERVE — */
+  .serve {
+    background: var(--gray);
+  }
+
+  .serve-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 3rem;
+  }
+
+  .serve-card {
+    background: var(--gray-mid);
+    padding: 3rem 2.5rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .serve-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 0; height: 3px; background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .serve-card:hover::before { width: 100%; }
+
+  .serve-icon {
+    width: 48px; height: 48px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    color: var(--gold);
+    font-size: 20px;
+  }
+
+  .serve-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 0.06em;
+    color: var(--ivory);
+    margin-bottom: 1rem;
+  }
+
+  .serve-card-body {
+    font-size: 14px; font-weight: 300; line-height: 1.8;
+    color: var(--ash);
+  }
+
+  .serve-card-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 1.5rem;
+  }
+  .serve-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 6px 14px;
+    border: 0.5px solid rgba(229,185,75,0.25);
+    color: var(--gold);
+    border-radius: 2px;
+  }
+
+  /* — SERVICES ACCORDION — */
+  .services-section { background: var(--black); }
+
+  .accordion {
+    margin-top: 3rem;
+    border-top: 0.5px solid rgba(229,185,75,0.12);
+  }
+
+  .accordion-item {
+    border-bottom: 0.5px solid rgba(229,185,75,0.12);
+  }
+
+  .accordion-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2rem 0;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s;
+  }
+  .accordion-header:hover .accordion-title { color: var(--gold); }
+
+  .accordion-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-right: 2rem;
+    min-width: 32px;
+  }
+
+  .accordion-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(24px, 3vw, 36px);
+    letter-spacing: 0.06em;
+    color: var(--ivory);
+    flex: 1;
+    transition: color 0.2s;
+  }
+
+  .accordion-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ash);
+    margin-right: 2rem;
+  }
+
+  .accordion-icon {
+    width: 36px; height: 36px;
+    border: 0.5px solid rgba(229,185,75,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 18px;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .accordion-item.active .accordion-icon {
+    background: var(--gold);
+    color: var(--black);
+    transform: rotate(45deg);
+  }
+
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .accordion-item.active .accordion-body {
+    max-height: 600px;
+    padding-bottom: 2.5rem;
+  }
+
+  .accordion-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    padding-left: calc(32px + 2rem);
+  }
+
+  .accordion-desc {
+    font-size: 14px; font-weight: 300; line-height: 1.85;
+    color: var(--ash);
+  }
+
+  .accordion-list {
+    list-style: none;
+  }
+  .accordion-list li {
+    font-size: 13px; font-weight: 400; color: var(--ivory);
+    padding: 8px 0;
+    border-bottom: 0.5px solid rgba(247,246,241,0.06);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .accordion-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* — PROCESS — */
+  .process { background: var(--gray); }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 3rem;
+  }
+
+  .process-step {
+    background: var(--gray-mid);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .process-step::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .process-step:hover::after { width: 100%; }
+
+  .process-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; letter-spacing: 0.04em;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .process-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.06em;
+    color: var(--ivory);
+    margin-bottom: 0.75rem;
+  }
+
+  .process-desc {
+    font-size: 13px; font-weight: 300; line-height: 1.75;
+    color: var(--ash);
+  }
+
+  /* — PRICING — */
+  .pricing { background: var(--black); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 3rem;
+  }
+
+  .pricing-card {
+    background: var(--gray);
+    padding: 3rem 2.5rem;
+    position: relative;
+    display: flex; flex-direction: column;
+  }
+  .pricing-card.featured {
+    background: var(--gray-mid);
+    border-top: 3px solid var(--gold);
+  }
+
+  .pricing-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black);
+    background: var(--gold);
+    padding: 4px 12px;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+
+  .pricing-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 0.06em;
+    color: var(--ivory);
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; letter-spacing: 0.04em;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .pricing-freq {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 2rem;
+  }
+
+  .pricing-features {
+    list-style: none;
+    flex: 1;
+    margin-bottom: 2rem;
+  }
+  .pricing-features li {
+    font-size: 13px; font-weight: 300; color: var(--ivory);
+    padding: 10px 0;
+    border-bottom: 0.5px solid rgba(247,246,241,0.06);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .pricing-features li::before {
+    content: '✓';
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .pricing-card .btn-gold,
+  .pricing-card .btn-gold-outline {
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+  }
+
+  /* — TESTIMONIALS — */
+  .testimonials { background: var(--gray); }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: var(--gray-mid);
+    padding: 2.5rem;
+    position: relative;
+  }
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 64px;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.3;
+  }
+
+  .testimonial-text {
+    font-size: 14px; font-weight: 300; line-height: 1.85;
+    color: var(--ivory);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    color: var(--ivory);
+  }
+
+  .testimonial-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ash);
+    margin-top: 2px;
+  }
+
+  /* — CTA — */
+  .cta {
+    background: var(--black);
+    text-align: center;
+    padding: 8rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(229,185,75,0.06) 0%, transparent 70%);
+  }
+
+  .cta-mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    letter-spacing: 0.06em; line-height: 1;
+    color: var(--ivory);
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  .cta-headline span { color: var(--gold); }
+
+  .cta-sub {
+    font-size: 15px; font-weight: 300; line-height: 1.75;
+    color: var(--ash); max-width: 520px;
+    margin: 0 auto 2.5rem;
+    position: relative;
+  }
+
+  .cta-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    position: relative;
+  }
+
+  /* — FOOTER — */
+  footer {
+    background: var(--gray);
+    padding: 4rem 3rem 2rem;
+  }
+
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 3rem;
+    border-bottom: 0.5px solid rgba(247,246,241,0.08);
+  }
+
+  .footer-brand { max-width: 280px; }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px; letter-spacing: 0.18em;
+    color: var(--ivory);
+    margin-bottom: 6px;
+  }
+  .footer-logo span { color: var(--gold); }
+
+  .footer-tagline {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links-grid {
+    display: flex; gap: 5rem;
+  }
+
+  .footer-col-head {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-link {
+    display: block; font-size: 13px; font-weight: 300;
+    color: var(--ash); text-decoration: none;
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--ivory); }
+
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem;
+  }
+
+  .footer-copy {
+    font-size: 11px; color: var(--ash); font-weight: 300;
+  }
+
+  .footer-mark {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(229,185,75,0.3);
+  }
+
+  /* — RESPONSIVE — */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; min-height: 75vh; }
+    .serve-grid { grid-template-columns: 1fr; }
+    .accordion-content { grid-template-columns: 1fr; padding-left: 0; }
+    .accordion-tag { display: none; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; gap: 2.5rem; }
+    .footer-links-grid { gap: 2.5rem; }
+    .hero-actions { flex-direction: column; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">Bradshaw <em>Enterprise</em></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Community</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Book a Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-monogram">BE</div>
+  </div>
+  <div class="hero-content fade-up">
+    <div class="hero-eyebrow">Business Services</div>
+    <h1 class="hero-headline">Less Admin.<br><span>More Impact.</span></h1>
+    <p class="hero-sub">Operational support, marketing strategy, and business development for churches, nonprofits, and small businesses that are ready to grow — without the growing pains.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-gold">Book a Free Consultation</a>
+      <a href="#services" class="btn-outline">See Our Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="serve">
+  <div class="section-eyebrow fade-up">Who We Serve</div>
+  <div class="section-title fade-up delay-1">Built for Builders</div>
+
+  <div class="serve-grid">
+    <div class="serve-card fade-up delay-2">
+      <div class="serve-icon">✝</div>
+      <div class="serve-card-title">Churches & Ministries</div>
+      <p class="serve-card-body">You're called to serve your community — not chase spreadsheets. We handle the admin, marketing, and operations so you can focus on mission and ministry.</p>
+      <div class="serve-card-tags">
+        <span class="serve-tag">Nonprofits</span>
+        <span class="serve-tag">Ministries</span>
+        <span class="serve-tag">Community Orgs</span>
+      </div>
+    </div>
+    <div class="serve-card fade-up delay-3">
+      <div class="serve-icon">◆</div>
+      <div class="serve-card-title">Small Businesses & Entrepreneurs</div>
+      <p class="serve-card-body">You started this to build something — not to drown in tasks. We plug into your operations so you can scale with structure instead of stress.</p>
+      <div class="serve-card-tags">
+        <span class="serve-tag">Startups</span>
+        <span class="serve-tag">Small Business</span>
+        <span class="serve-tag">Solopreneurs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES ACCORDION -->
+<section class="services-section" id="services">
+  <div class="section-eyebrow fade-up">What We Do</div>
+  <div class="section-title fade-up delay-1">Our Services</div>
+
+  <div class="accordion">
+    <!-- Service 1 -->
+    <div class="accordion-item active">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-num">01</span>
+        <span class="accordion-title">Admin & Operations</span>
+        <span class="accordion-tag">Most Popular</span>
+        <span class="accordion-icon">+</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="accordion-desc">
+            We become your back office. From inbox management to process building, we create the systems that let you stop firefighting and start leading. Think of us as your operations department — without the overhead.
+          </div>
+          <ul class="accordion-list">
+            <li>Calendar & email management</li>
+            <li>Document creation & organization</li>
+            <li>Process development & SOPs</li>
+            <li>Data entry & CRM management</li>
+            <li>Vendor & contractor coordination</li>
+            <li>Bookkeeping support & expense tracking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-num">02</span>
+        <span class="accordion-title">Marketing & Advertising</span>
+        <span class="accordion-tag">Growth</span>
+        <span class="accordion-icon">+</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="accordion-desc">
+            Visibility isn't optional — it's survival. We build and execute marketing strategies that actually move the needle. Social media management, content creation, paid advertising, and brand positioning that gets you noticed by the right people.
+          </div>
+          <ul class="accordion-list">
+            <li>Social media management & content calendar</li>
+            <li>Brand identity & positioning</li>
+            <li>Paid advertising (Meta, Google)</li>
+            <li>Email marketing & newsletters</li>
+            <li>Website design & development</li>
+            <li>Event promotion & outreach</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span class="accordion-num">03</span>
+        <span class="accordion-title">Business Development</span>
+        <span class="accordion-tag">Strategy</span>
+        <span class="accordion-icon">+</span>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <div class="accordion-desc">
+            Good ideas aren't enough — you need structure, strategy, and follow-through. We help you map your growth, identify opportunities, and build the infrastructure to scale. From launch to expansion, we're in the trenches with you.
+          </div>
+          <ul class="accordion-list">
+            <li>Business plan & strategy development</li>
+            <li>Nonprofit formation & compliance</li>
+            <li>Fundraising strategy & grant research</li>
+            <li>Partnership & sponsorship development</li>
+            <li>Program design & launch support</li>
+            <li>Revenue model optimization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-eyebrow fade-up">How It Works</div>
+  <div class="section-title fade-up delay-1">Four Steps to Clarity</div>
+
+  <div class="process-grid">
+    <div class="process-step fade-up delay-1">
+      <div class="process-num">01</div>
+      <div class="process-name">Discovery Call</div>
+      <p class="process-desc">A free 30-minute call to understand your business, your pain points, and where you need support. No pitch — just listening.</p>
+    </div>
+    <div class="process-step fade-up delay-2">
+      <div class="process-num">02</div>
+      <div class="process-name">Audit & Assess</div>
+      <p class="process-desc">We review your current operations, marketing, and systems. We find the gaps, the inefficiencies, and the quick wins.</p>
+    </div>
+    <div class="process-step fade-up delay-3">
+      <div class="process-num">03</div>
+      <div class="process-name">Build the Plan</div>
+      <p class="process-desc">A custom roadmap tailored to your goals, budget, and timeline. Clear deliverables, realistic milestones, no fluff.</p>
+    </div>
+    <div class="process-step fade-up delay-4">
+      <div class="process-num">04</div>
+      <div class="process-name">Execute & Grow</div>
+      <p class="process-desc">We implement, you lead. Weekly check-ins, transparent reporting, and continuous optimization as your business evolves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing">
+  <div class="section-eyebrow fade-up">Investment</div>
+  <div class="section-title fade-up delay-1">Choose Your Path</div>
+
+  <div class="pricing-grid">
+    <div class="pricing-card fade-up delay-1">
+      <div class="pricing-name">Strategy Session</div>
+      <div class="pricing-price">Custom</div>
+      <div class="pricing-freq">One-Time</div>
+      <ul class="pricing-features">
+        <li>90-minute deep-dive consultation</li>
+        <li>Operations or marketing audit</li>
+        <li>Custom action plan document</li>
+        <li>30-day follow-up check-in</li>
+      </ul>
+      <a href="#book" class="btn-gold-outline">Get Started</a>
+    </div>
+
+    <div class="pricing-card featured fade-up delay-2">
+      <div class="pricing-badge">Most Popular</div>
+      <div class="pricing-name">Growth Package</div>
+      <div class="pricing-price">Custom</div>
+      <div class="pricing-freq">Monthly Retainer</div>
+      <ul class="pricing-features">
+        <li>Dedicated support hours</li>
+        <li>Admin & operations management</li>
+        <li>Marketing strategy & execution</li>
+        <li>Weekly progress reports</li>
+        <li>Priority response time</li>
+      </ul>
+      <a href="#book" class="btn-gold">Book a Call</a>
+    </div>
+
+    <div class="pricing-card fade-up delay-3">
+      <div class="pricing-name">Ongoing Retainer</div>
+      <div class="pricing-price">Custom</div>
+      <div class="pricing-freq">Long-Term Partnership</div>
+      <ul class="pricing-features">
+        <li>Full operational support</li>
+        <li>Marketing & advertising management</li>
+        <li>Business development strategy</li>
+        <li>Quarterly reviews & pivots</li>
+        <li>Direct line to your team lead</li>
+      </ul>
+      <a href="#book" class="btn-gold-outline">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-eyebrow fade-up">Testimonials</div>
+  <div class="section-title fade-up delay-1">What They Say</div>
+
+  <div class="testimonial-grid">
+    <div class="testimonial-card fade-up delay-1">
+      <p class="testimonial-text">Coming soon — we're just getting started, and our first clients are already seeing results.</p>
+      <div class="testimonial-author">Your Name Here</div>
+      <div class="testimonial-role">Future Client</div>
+    </div>
+    <div class="testimonial-card fade-up delay-2">
+      <p class="testimonial-text">This space is reserved for the business owner who finally got their weekends back.</p>
+      <div class="testimonial-author">Your Name Here</div>
+      <div class="testimonial-role">Future Client</div>
+    </div>
+    <div class="testimonial-card fade-up delay-3">
+      <p class="testimonial-text">And this one's for the nonprofit leader who stopped doing everything alone.</p>
+      <div class="testimonial-author">Your Name Here</div>
+      <div class="testimonial-role">Future Client</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="book">
+  <div class="cta-mono">Ready to Start</div>
+  <h2 class="cta-headline">Less Admin.<br><span>More Impact.</span></h2>
+  <p class="cta-sub">Book your free 30-minute consultation. No pitch, no pressure — just a conversation about what's possible for your business.</p>
+  <div class="cta-buttons">
+    <a href="#" class="btn-gold">Book a Free Consultation</a>
+    <a href="index.html" class="btn-outline">Back to Home</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Bradshaw <span>Enterprise</span></div>
+      <div class="footer-tagline">Build · Lead · Expand</div>
+      <a href="#book" class="btn-gold" style="font-size:11px; padding:10px 22px;">Book Now</a>
+    </div>
+    <div class="footer-links-grid">
+      <div class="footer-col">
+        <div class="footer-col-head">Company</div>
+        <a href="services.html" class="footer-link">Services</a>
+        <a href="#" class="footer-link">About</a>
+        <a href="#" class="footer-link">Join Our Team</a>
+        <a href="#" class="footer-link">Blog</a>
+        <a href="#" class="footer-link">Podcast</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Connect</div>
+        <a href="#" class="footer-link">Join Our Network</a>
+        <a href="#" class="footer-link">Socials</a>
+        <a href="#" class="footer-link">Speaking Booking</a>
+        <a href="#" class="footer-link">Contact</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-head">Verticals</div>
+        <a href="#" class="footer-link">Arts</a>
+        <a href="#" class="footer-link">Business</a>
+        <a href="#" class="footer-link">Education</a>
+        <a href="#" class="footer-link">Community</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Bradshaw Enterprise. All rights reserved.</div>
+    <div class="footer-mark">Build · Lead · Expand</div>
+  </div>
+</footer>
+
+<script>
+function toggleAccordion(header) {
+  const item = header.parentElement;
+  const wasActive = item.classList.contains('active');
+
+  // Close all
+  document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+
+  // Open clicked (if it wasn't already open)
+  if (!wasActive) {
+    item.classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
